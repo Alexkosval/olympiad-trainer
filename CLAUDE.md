@@ -20,6 +20,7 @@
 npm run dev       # локальный сервер Vite
 npm run build     # сборка в dist/
 npm run lint      # oxlint
+npm run validate  # валидатор уроков (scripts/validate-lessons.mjs; --fix пересчитает maxPoints, --json для агентов)
 vercel env pull   # подтянуть переменные окружения для api/ локально
 ```
 
@@ -64,7 +65,7 @@ concepts/       HTML-концепты дизайна
   quiz:  [{ question, options, correct, explanation }] }
 ```
 
-- `maxPoints` — максимум баллов за урок: сумма `points` задач плюс баллы за прочтение теории и квиз (начисляются в `useProgress.js`). В большинстве уроков надбавка +8, но в части уроков она другая. Это известная несогласованность: проверять при генерации новых уроков.
+- `maxPoints` = сумма `points` задач + 2 (теория) + 3 (если есть квиз) + 3 (бонус за все задачи). Не считать вручную: `npm run validate -- --fix`.
 - Ответы проверяет `src/utils/checkAnswer.js`, поэтому формат `answer` должен быть ему понятен.
 
 ### Таблица `users` в Supabase
@@ -78,5 +79,5 @@ concepts/       HTML-концепты дизайна
 - **Секреты.** Никогда не коммитить `.env*`, токены и ключи (`.gitignore` это закрывает). Секретный ключ Supabase живёт только в переменных окружения Vercel.
 - **Учебный контент** генерировать по `skill/SKILL.md` и шаблонам в `skill/references/`. Каждую задачу проверять независимым решением: ответ в JSON должен быть верным.
 - **Стили.** Использовать семантические токены из `src/index.css`, не хардкодить hex-цвета (см. `docs/tz-stage3-system-design.md`).
-- Перед коммитом: `npm run lint` и `npm run build` без ошибок.
+- Перед коммитом: `npm run validate`, `npm run lint` и `npm run build` без ошибок.
 - Язык интерфейса и контента — русский.
