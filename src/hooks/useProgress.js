@@ -148,6 +148,8 @@ export function useProgress() {
       password,
       options: {
         emailRedirectTo: 'https://olympiad-trainer-eight.vercel.app/',
+        // Строку в public.users создаёт триггер в базе (handle_new_user) из этих данных
+        data: { name: name.trim(), grade },
       },
     });
     if (authError) {
@@ -156,15 +158,6 @@ export function useProgress() {
     }
     const userId = authData.user?.id;
     if (!userId) throw new Error('Ошибка регистрации');
-
-    const { error: dbError } = await supabase.from('users').insert({
-      user_id: userId,
-      name: name.trim(),
-      email,
-      grade,
-      progress: {},
-    });
-    if (dbError) throw new Error(dbError.message);
 
     const newProgress = { ...defaultProgress, name: name.trim(), email, grade };
     setProgress(newProgress);
