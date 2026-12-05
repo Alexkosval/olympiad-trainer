@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback } from 'react';
+import { useState, useRef } from 'react';
 import { Star, Lightbulb, Check, X, Flame, AlertTriangle, ChevronLeft, ChevronRight } from 'lucide-react';
 import { pluralBall } from '../utils/plural';
 import ReactMarkdown from 'react-markdown';
@@ -124,9 +124,6 @@ export default function TaskView({ lesson, lessonProgress, onTaskComplete, onAll
   };
   const levelInfo = task.level ? LEVEL_CONFIG[task.level] : null;
 
-  // For choice tasks, keep single string behavior
-  const userAnswer = isMulti ? userAnswers : userAnswers[0];
-
   const updateAnswer = (idx, value) => {
     setUserAnswers((prev) => {
       const next = [...prev];
@@ -194,7 +191,7 @@ export default function TaskView({ lesson, lessonProgress, onTaskComplete, onAll
     setResult(correct ? 'correct' : 'wrong');
   };
 
-  const goToTask = useCallback((idx) => {
+  const goToTask = (idx) => {
     if (idx < 0 || idx >= tasks.length) return;
     const t = tasks[idx];
     const nextCount = getAnswerCount(t);
@@ -208,7 +205,7 @@ export default function TaskView({ lesson, lessonProgress, onTaskComplete, onAll
     if (done === true) setResult('correct');
     else if (done) setResult('wrong');
     else setResult(null);
-  }, [tasks, lessonProgress]);
+  };
 
   const handleNext = () => {
     if (currentIdx + 1 >= tasks.length) {
