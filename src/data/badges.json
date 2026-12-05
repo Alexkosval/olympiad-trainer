@@ -1,0 +1,13 @@
+[
+  { "id": "first_challenge", "name": "Первый вызов", "icon": "🚀", "description": "Пройден входной тест" },
+  { "id": "first_step", "name": "Первый шаг", "icon": "👣", "description": "Решена первая задача" },
+  { "id": "five_streak", "name": "Пятёрка", "icon": "🖐", "description": "5 задач подряд без ошибок" },
+  { "id": "star_hour", "name": "Звёздный час", "icon": "⭐", "description": "Решена первая задача со звёздочкой" },
+  { "id": "ten_streak", "name": "Десятка", "icon": "🔟", "description": "10 задач подряд без ошибок" },
+  { "id": "parity_master", "name": "Чётный мастер", "icon": "🎭", "description": "Все задачи по чётности решены" },
+  { "id": "divisor", "name": "Делитель", "icon": "✂️", "description": "Все задачи по делимости решены" },
+  { "id": "logic", "name": "Логик", "icon": "🧠", "description": "Все задачи по логике решены" },
+  { "id": "control_hit", "name": "Контрольный удар", "icon": "🎯", "description": "Контрольный разнобой на 80%+" },
+  { "id": "marathon", "name": "Марафонец", "icon": "🏃", "description": "5 занятий за одну неделю" },
+  { "id": "no_skip", "name": "Без пропуска", "icon": "📅", "description": "Занятия 7 дней подряд" }
+]

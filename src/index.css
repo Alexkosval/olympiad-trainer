@@ -1,0 +1,396 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+/* ── Brilliant-inspired theme ── */
+@theme {
+  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+
+  /* Core */
+  --color-surface:   #FFFFFF;
+  --color-canvas:    #F7F8FA;
+  --color-ink:       #1A1A2E;
+  --color-ink-muted: #64748B;
+  --color-ink-faint: #94A3B8;
+
+  /* Borders */
+  --color-border:       #E2E8F0;
+  --color-border-light: #F1F5F9;
+
+  /* Success */
+  --color-success:            #10B981;
+  --color-success-bg:         #ECFDF5;
+  --color-success-bg-strong:  #D1FAE5;
+  --color-success-text:       #065F46;
+  --color-success-text-light: #059669;
+
+  /* Error */
+  --color-error:            #EF4444;
+  --color-error-bg:         #FEF2F2;
+  --color-error-text:       #991B1B;
+  --color-error-text-light: #B91C1C;
+
+  /* Reward (amber) */
+  --color-reward:        #D97706;
+  --color-reward-bg:     #FFFBEB;
+  --color-reward-border: #FDE68A;
+  --color-reward-text:   #78350F;
+  --color-reward-accent: #B45309;
+
+  /* CTA (orange) */
+  --color-cta:       #F97316;
+  --color-cta-hover: #EA580C;
+  --color-cta-bg:    #FFF7ED;
+  --color-cta-text:  #C2410C;
+  --color-cta-light: #FB923C;
+
+  /* Brand (indigo) */
+  --color-brand:          #6366F1;
+  --color-brand-bg:       #EEF2FF;
+  --color-brand-bg-strong:#C7D2FE;
+  --color-brand-text:     #312E81;
+  --color-brand-light:    #818CF8;
+  --color-brand-dark:     #4F46E5;
+
+  /* Purple accent */
+  --color-purple:      #8B5CF6;
+  --color-purple-bg:   #EDE9FE;
+  --color-purple-text: #3B0764;
+
+  /* Sky accent */
+  --color-sky:      #0EA5E9;
+  --color-sky-bg:   #E0F2FE;
+  --color-sky-text: #0C4A6E;
+
+  /* Emerald accent */
+  --color-emerald:      #10B981;
+  --color-emerald-bg:   #ECFDF5;
+  --color-emerald-text: #064E3B;
+
+  /* Shadows */
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.03);
+  --shadow-card-hover: 0 4px 16px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);
+  --shadow-glow: 0 0 20px rgba(99,102,241,0.15);
+
+  /* Radius */
+  --radius-card: 1rem;
+  --radius-btn: 0.75rem;
+  --radius-pill: 9999px;
+}
+
+/* ── Dark theme ── */
+[data-theme="dark"] {
+  --color-surface:   #1E1E2E;
+  --color-canvas:    #141422;
+  --color-ink:       #E2E8F0;
+  --color-ink-muted: #94A3B8;
+  --color-ink-faint: #64748B;
+
+  --color-border:       #2D2D44;
+  --color-border-light: #252538;
+
+  --color-success-bg:         #052E1680;
+  --color-success-bg-strong:  #064E3B80;
+  --color-success-text:       #6EE7B7;
+  --color-success-text-light: #34D399;
+
+  --color-error-bg:         #450A0A80;
+  --color-error-text:       #FCA5A5;
+  --color-error-text-light: #F87171;
+
+  --color-reward-bg:     #42200680;
+  --color-reward-border: #78350F;
+  --color-reward-text:   #FDE68A;
+  --color-reward-accent: #FBBF24;
+
+  --color-cta-bg:    #43140780;
+  --color-cta-text:  #FDBA74;
+  --color-cta-light: #FB923C;
+
+  --color-brand-bg:        #1E1B4B80;
+  --color-brand-bg-strong: #312E8180;
+  --color-brand-text:      #A5B4FC;
+  --color-brand-light:     #818CF8;
+  --color-brand-dark:      #A5B4FC;
+
+  --color-purple-bg:   #2E106580;
+  --color-purple-text: #C4B5FD;
+
+  --color-sky-bg:   #0C4A6E80;
+  --color-sky-text: #7DD3FC;
+
+  --color-emerald-bg:   #052E1680;
+  --color-emerald-text: #6EE7B7;
+
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.3), 0 4px 12px rgba(0,0,0,0.2);
+  --shadow-card-hover: 0 4px 16px rgba(0,0,0,0.4);
+  --shadow-glow: 0 0 20px rgba(99,102,241,0.25);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 70px;
+}
+
+/* ── Gradient utilities ── */
+.bg-gradient-brand {
+  background: var(--color-cta);
+}
+.bg-gradient-accent {
+  background: var(--color-success);
+}
+.bg-gradient-hero {
+  background: var(--color-cta);
+}
+
+/* ── Hide scrollbar ── */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ── Card base ── */
+.card {
+  background: var(--color-surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.card-hover:hover {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
+}
+
+.search-input {
+  transition: box-shadow 0.2s;
+}
+.search-input:focus {
+  box-shadow: 0 0 0 2px rgba(99,102,241,0.3), var(--shadow-card) !important;
+}
+
+/* ── Shimmer animation for progress bars ── */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.progress-shimmer {
+  background: var(--color-cta);
+}
+
+/* ── Fade-in animation ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Bounce-in for correct answers ── */
+@keyframes bounceIn {
+  0%   { opacity: 0; transform: scale(0.9); }
+  50%  { opacity: 1; transform: scale(1.03); }
+  70%  { transform: scale(0.98); }
+  100% { transform: scale(1); }
+}
+.animate-bounce-in {
+  animation: bounceIn 0.4s ease-out both;
+}
+
+/* ── Shake for wrong answers ── */
+@keyframes shakeX {
+  0%, 100% { transform: translateX(0); }
+  20%      { transform: translateX(-6px); }
+  40%      { transform: translateX(6px); }
+  60%      { transform: translateX(-4px); }
+  80%      { transform: translateX(4px); }
+}
+.animate-shake {
+  animation: shakeX 0.4s ease-out both;
+}
+.animate-fade-in {
+  animation: fadeInUp 0.4s ease-out both;
+}
+
+/* ── Rank pop for current rank marker ── */
+@keyframes rankPop {
+  0%   { transform: scale(0.6); opacity: 0; }
+  60%  { transform: scale(1.15); }
+  100% { transform: scale(1); opacity: 1; }
+}
+.animate-rank-pop {
+  animation: rankPop 0.5s ease-out 0.2s both;
+}
+
+/* ── Staggered cascade for lists ── */
+.stagger-in > * {
+  opacity: 0;
+  animation: fadeInUp 0.35s ease-out both;
+}
+.stagger-in > *:nth-child(1)  { animation-delay: 0.03s; }
+.stagger-in > *:nth-child(2)  { animation-delay: 0.07s; }
+.stagger-in > *:nth-child(3)  { animation-delay: 0.11s; }
+.stagger-in > *:nth-child(4)  { animation-delay: 0.15s; }
+.stagger-in > *:nth-child(5)  { animation-delay: 0.19s; }
+.stagger-in > *:nth-child(6)  { animation-delay: 0.23s; }
+.stagger-in > *:nth-child(7)  { animation-delay: 0.27s; }
+.stagger-in > *:nth-child(8)  { animation-delay: 0.31s; }
+.stagger-in > *:nth-child(9)  { animation-delay: 0.35s; }
+.stagger-in > *:nth-child(10) { animation-delay: 0.39s; }
+.stagger-in > *:nth-child(n+11) { animation-delay: 0.43s; }
+
+/* ── Button base ── */
+.btn-primary {
+  background: var(--color-cta);
+  color: white;
+  font-weight: 600;
+  border-radius: var(--radius-btn);
+  padding: 0.75rem 1.5rem;
+  border: none;
+  cursor: pointer;
+  transition: box-shadow 0.2s, transform 0.15s;
+  box-shadow: 0 2px 8px rgba(249,115,22,0.2);
+}
+.btn-primary:hover {
+  box-shadow: 0 4px 12px rgba(249,115,22,0.3);
+  transform: translateY(-1px);
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-weight: 500;
+  border-radius: var(--radius-btn);
+  padding: 0.75rem 1.5rem;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-secondary:hover {
+  background: var(--color-border);
+}
+
+/* ── Table styling in theory ── */
+.prose table {
+  border-collapse: collapse;
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: 0.9em;
+}
+.prose th {
+  background: var(--color-border-light);
+  font-weight: 600;
+  text-align: center;
+}
+.prose td {
+  text-align: center;
+}
+.prose th, .prose td {
+  border: 1px solid var(--color-border);
+  padding: 8px 12px;
+}
+
+.prose hr {
+  display: none;
+}
+
+/* ── Prose theme-aware colors ── */
+.prose-themed {
+  --tw-prose-body: var(--color-ink-muted);
+  --tw-prose-headings: var(--color-ink);
+  --tw-prose-bold: var(--color-ink);
+  --tw-prose-links: var(--color-brand);
+  --tw-prose-counters: var(--color-ink-faint);
+  --tw-prose-bullets: var(--color-ink-faint);
+  --tw-prose-quotes: var(--color-ink-muted);
+  --tw-prose-code: var(--color-ink);
+  --tw-prose-th-borders: var(--color-border);
+  --tw-prose-td-borders: var(--color-border);
+}
+.prose-themed p,
+.prose-themed li,
+.prose-themed td {
+  color: var(--color-ink-muted);
+}
+.prose-themed strong {
+  color: var(--color-ink);
+}
+.prose-themed h1,
+.prose-themed h2,
+.prose-themed h3,
+.prose-themed h4 {
+  color: var(--color-ink);
+}
+.prose-themed th {
+  background: var(--color-border-light);
+  color: var(--color-ink);
+}
+
+/* Example section prose */
+.prose-example p,
+.prose-example li {
+  color: var(--color-ink-muted);
+}
+.prose-example strong {
+  color: var(--color-brand-text);
+}
+.prose-example blockquote {
+  border-color: var(--color-brand-light);
+  background: var(--color-brand-bg);
+  border-radius: 0.5rem;
+  padding: 0.25rem 1rem;
+  font-style: normal;
+  color: var(--color-brand-text);
+  font-weight: 500;
+}
+
+/* Key idea section prose */
+.prose-keyidea p,
+.prose-keyidea li {
+  color: var(--color-reward-text);
+}
+.prose-keyidea strong {
+  color: var(--color-reward-text);
+}
+
+/* Pre/code blocks in prose */
+.prose pre {
+  background: var(--color-canvas);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  overflow-x: auto;
+  font-size: 0.875em;
+  color: var(--color-ink);
+}
+.prose code {
+  background: var(--color-border-light);
+  border-radius: 0.25rem;
+  padding: 0.15em 0.35em;
+  font-size: 0.875em;
+  color: var(--color-ink);
+}
+.prose pre code {
+  background: none;
+  border-radius: 0;
+  padding: 0;
+}
+
+/* KaTeX sizing */
+.katex {
+  font-size: 1.05em;
+}
+
+/* Blockquote — problem statement */
+.prose blockquote {
+  quotes: none;
+}
+.prose blockquote p::before,
+.prose blockquote p::after {
+  content: none;
+}

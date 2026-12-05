@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Концепт A — Математический Квест</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #818cf8, #6366f1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .gradient-text-green {
+      background: linear-gradient(135deg, #34d399, #10b981);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .gradient-text-pink {
+      background: linear-gradient(135deg, #f472b6, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .card-hover {
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+    }
+
+    .glow-indigo:hover {
+      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.15);
+    }
+    .glow-green:hover {
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.15);
+    }
+    .glow-pink:hover {
+      box-shadow: 0 8px 24px rgba(236, 72, 153, 0.15);
+    }
+
+    .continue-glow {
+      box-shadow: 0 8px 32px rgba(99, 102, 241, 0.25);
+    }
+    .continue-glow:hover {
+      box-shadow: 0 12px 40px rgba(99, 102, 241, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .shimmer::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      animation: shimmer 2.5s infinite;
+    }
+    @keyframes shimmer {
+      0% { left: -100%; }
+      100% { left: 100%; }
+    }
+
+    .search-input:focus {
+      border-color: transparent;
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.3);
+      background-image: linear-gradient(white, white), linear-gradient(135deg, #818cf8, #a78bfa);
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+    }
+
+    .avatar-ring {
+      background: linear-gradient(135deg, #818cf8, #6366f1, #ec4899);
+      padding: 2px;
+    }
+
+    .badge-gradient {
+      background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+      border: 1px solid #c7d2fe;
+    }
+
+    .progress-glow {
+      box-shadow: 4px 0 12px rgba(99, 102, 241, 0.4);
+    }
+
+    .arrow-hover {
+      transition: transform 0.2s;
+    }
+    .continue-glow:hover .arrow-hover {
+      transform: translateX(4px);
+    }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <!-- ===== HEADER ===== -->
+  <header class="bg-white/80 backdrop-blur-xl border-b border-gray-100 sticky top-0 z-50">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between">
+      <!-- Logo -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-indigo-600 flex items-center justify-center">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <span class="font-extrabold text-lg text-gray-900 tracking-tight">Мат<span class="gradient-text">Квест</span></span>
+      </div>
+
+      <!-- Right: rank + avatar -->
+      <div class="flex items-center gap-4">
+        <div class="text-right">
+          <div class="text-sm font-semibold text-gray-700">Ученик Пифагора</div>
+          <div class="text-xs text-gray-400">51 балл</div>
+        </div>
+        <div class="avatar-ring rounded-full">
+          <div class="w-9 h-9 rounded-full bg-white flex items-center justify-center text-sm font-bold text-indigo-600">
+            Л
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Thin progress bar -->
+    <div class="h-1 bg-gray-100">
+      <div class="h-full rounded-r-full bg-gradient-to-r from-indigo-400 via-indigo-500 to-purple-500 shimmer progress-glow" style="width: 55%"></div>
+    </div>
+  </header>
+
+  <!-- ===== MAIN ===== -->
+  <main class="max-w-3xl mx-auto px-4 py-6">
+
+    <!-- Welcome card -->
+    <div class="bg-white rounded-2xl border border-gray-100 p-6 mb-5 shadow-sm">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h2 class="text-2xl font-extrabold text-gray-900 tracking-tight">Привет, Лиза!</h2>
+          <div class="flex items-center gap-2 mt-1.5">
+            <span class="badge-gradient text-indigo-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">
+              Ученик Пифагора
+            </span>
+            <span class="text-sm text-gray-400">51 балл</span>
+          </div>
+        </div>
+        <div class="text-right">
+          <div class="text-2xl font-extrabold text-gray-900">2<span class="text-gray-300 font-normal">/36</span></div>
+          <div class="text-xs text-gray-400">занятий</div>
+        </div>
+      </div>
+
+      <!-- Progress bar -->
+      <div>
+        <div class="flex justify-between text-xs mb-1.5">
+          <span class="text-gray-500 font-medium">До звания «Математический рыцарь»</span>
+          <span class="text-gray-400">ещё 20 б.</span>
+        </div>
+        <div class="h-2.5 bg-gray-100 rounded-full overflow-hidden">
+          <div class="h-full rounded-full bg-gradient-to-r from-indigo-400 via-indigo-500 to-purple-500 shimmer" style="width: 55%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Continue button -->
+    <div class="bg-gradient-to-r from-indigo-500 to-purple-500 rounded-2xl p-5 mb-5 continue-glow cursor-pointer transition-all">
+      <div class="flex items-center justify-between">
+        <div>
+          <div class="text-xs text-indigo-200 font-medium mb-0.5">Продолжить</div>
+          <div class="font-bold text-lg text-white">3. Чётность — продвинутый уровень</div>
+        </div>
+        <span class="text-2xl text-white/80 arrow-hover">&#8594;</span>
+      </div>
+    </div>
+
+    <!-- Search -->
+    <div class="relative mb-5">
+      <input
+        type="text"
+        placeholder="Найти урок..."
+        class="search-input w-full px-4 py-3 pl-10 bg-white border border-gray-200 rounded-xl text-sm text-gray-700 transition-all"
+      />
+      <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+      </svg>
+    </div>
+
+    <!-- Block 1 -->
+    <div class="mb-8">
+      <h2 class="text-lg font-extrabold text-gray-900 tracking-tight mb-5">Блок 1: Основы олимпиадной математики</h2>
+
+      <!-- Week 1 -->
+      <div class="mb-6">
+        <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-3 ml-1">Неделя 1: Разнобой и чётность</h3>
+
+        <div class="space-y-2.5">
+
+          <!-- Lesson 1: completed -->
+          <div class="card-hover glow-green bg-white rounded-xl border border-gray-100 shadow-sm cursor-pointer overflow-hidden">
+            <div class="flex">
+              <div class="w-1 bg-gradient-to-b from-emerald-400 to-emerald-500 rounded-l-xl"></div>
+              <div class="flex-1 p-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-500 flex items-center justify-center shadow-sm">
+                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="font-semibold text-gray-800 text-[15px]">Разнобой — разминка</div>
+                    <div class="text-xs text-gray-400 mt-0.5">5/6 задач</div>
+                  </div>
+                </div>
+                <div class="text-sm font-bold gradient-text-green">16/21</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lesson 2: completed -->
+          <div class="card-hover glow-green bg-white rounded-xl border border-gray-100 shadow-sm cursor-pointer overflow-hidden">
+            <div class="flex">
+              <div class="w-1 bg-gradient-to-b from-emerald-400 to-emerald-500 rounded-l-xl"></div>
+              <div class="flex-1 p-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-500 flex items-center justify-center shadow-sm">
+                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="font-semibold text-gray-800 text-[15px]">Чётность — основы</div>
+                    <div class="text-xs text-gray-400 mt-0.5">9/10 задач</div>
+                  </div>
+                </div>
+                <div class="text-sm font-bold gradient-text-green">22/26</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lesson 3: in progress -->
+          <div class="card-hover glow-indigo bg-white rounded-xl border border-indigo-100 shadow-sm cursor-pointer overflow-hidden">
+            <div class="flex">
+              <div class="w-1 bg-gradient-to-b from-indigo-400 to-indigo-500 rounded-l-xl"></div>
+              <div class="flex-1 p-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-400 to-indigo-500 flex items-center justify-center text-white text-xs font-bold shadow-sm">
+                    3
+                  </div>
+                  <div>
+                    <div class="font-semibold text-gray-800 text-[15px]">Чётность — продвинутый уровень</div>
+                    <div class="text-xs text-gray-400 mt-0.5">0/8 задач</div>
+                  </div>
+                </div>
+                <div class="text-sm font-bold text-indigo-400">2/25</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Week 2 -->
+      <div class="mb-6">
+        <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-3 ml-1">Неделя 2: Делимость</h3>
+
+        <div class="space-y-2.5">
+
+          <!-- Lesson 4: not started -->
+          <div class="card-hover bg-white rounded-xl border border-gray-100 shadow-sm cursor-pointer overflow-hidden">
+            <div class="flex">
+              <div class="w-1 bg-gray-200 rounded-l-xl"></div>
+              <div class="flex-1 p-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-400 text-xs font-bold">
+                    4
+                  </div>
+                  <div>
+                    <div class="font-semibold text-gray-800 text-[15px]">Делимость — основы</div>
+                    <div class="text-xs text-gray-400 mt-0.5">7 задач</div>
+                  </div>
+                </div>
+                <div class="text-sm font-bold text-gray-300">—/23</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lesson 5: not started -->
+          <div class="card-hover bg-white rounded-xl border border-gray-100 shadow-sm cursor-pointer overflow-hidden">
+            <div class="flex">
+              <div class="w-1 bg-gray-200 rounded-l-xl"></div>
+              <div class="flex-1 p-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-400 text-xs font-bold">
+                    5
+                  </div>
+                  <div>
+                    <div class="font-semibold text-gray-800 text-[15px]">Признаки делимости</div>
+                    <div class="text-xs text-gray-400 mt-0.5">6 задач</div>
+                  </div>
+                </div>
+                <div class="text-sm font-bold text-gray-300">—/20</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lesson 6: not started -->
+          <div class="card-hover bg-white rounded-xl border border-gray-100 shadow-sm cursor-pointer overflow-hidden">
+            <div class="flex">
+              <div class="w-1 bg-gray-200 rounded-l-xl"></div>
+              <div class="flex-1 p-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-400 text-xs font-bold">
+                    6
+                  </div>
+                  <div>
+                    <div class="font-semibold text-gray-800 text-[15px]">Делимость — продвинутый уровень</div>
+                    <div class="text-xs text-gray-400 mt-0.5">8 задач</div>
+                  </div>
+                </div>
+                <div class="text-sm font-bold text-gray-300">—/26</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>
