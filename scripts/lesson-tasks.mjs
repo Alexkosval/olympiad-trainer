@@ -4,6 +4,9 @@
 //   node scripts/lesson-tasks.mjs 101 --blind                 условия и варианты, БЕЗ ответов
 //   node scripts/lesson-tasks.mjs 101 --answers               ответы так, как их засчитывает сайт
 //   node scripts/lesson-tasks.mjs 101 103 --tasks 101.3,103.4 --blind   только выбранные задачи
+//   node scripts/lesson-tasks.mjs 101 --tasks quiz --blind     только квиз
+//
+// Без --tasks выводятся все задачи и квиз урока.
 //
 // Режим --blind нужен, чтобы решать задачу независимо, не подглядывая в ответ.
 
@@ -79,6 +82,21 @@ function main() {
         if (t.solution) console.log(`Разбор в уроке: ${t.solution}`);
         else console.log('Разбора в уроке нет');
       }
+    }
+
+    const quiz = Array.isArray(lesson.quiz) ? lesson.quiz : [];
+    if (quiz.length && (!onlyTasks || onlyTasks.has('quiz'))) {
+      console.log(`\n## Квиз (${quiz.length} вопр.)`);
+      quiz.forEach((q, i) => {
+        console.log(`\n### Вопрос квиза ${i + 1}`);
+        if (mode === 'blind') {
+          console.log(q.question);
+          (q.options || []).forEach((o, j) => console.log(`  вариант ${j}: ${o}`));
+        } else {
+          console.log(`Сайт засчитывает: вариант ${q.correct} — «${q.options?.[q.correct] ?? '???'}»`);
+          console.log(q.explanation ? `Объяснение в уроке: ${q.explanation}` : 'Объяснения в уроке нет');
+        }
+      });
     }
   }
 }
