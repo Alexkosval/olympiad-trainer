@@ -140,6 +140,7 @@
       "type": "choice",
       "level": "B",
       "answer": "4",
+      "correct": 3,
       "options": [
         "1",
         "2",

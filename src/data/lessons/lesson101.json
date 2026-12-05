@@ -92,6 +92,7 @@
       "type": "choice",
       "level": "B",
       "answer": "3",
+      "correct": 1,
       "options": [
         "2",
         "3",

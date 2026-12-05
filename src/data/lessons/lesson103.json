@@ -112,6 +112,7 @@
       "type": "choice",
       "level": "B",
       "answer": "2",
+      "correct": 1,
       "options": [
         "1",
         "2",
